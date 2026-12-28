@@ -3,3 +3,84 @@
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 28px;
 }
+
+.catalog-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.catalog-search.ant-input {
+    flex: 1;
+    height: 36px;
+    background-color: #1c2029;
+    color: #e5e7eb;
+    border-color: #303642;
+}
+
+.catalog-search.ant-input::placeholder {
+    color: #8b95a5;
+    opacity: 1;
+}
+
+.catalog-search.ant-input:hover,
+.catalog-search.ant-input:focus {
+    background-color: #1c2029;
+    border-color: #64748b;
+}
+
+.empty-description {
+    color: white;
+}
+
+.catalog-type-filter.ant-segmented {
+    background-color: #1c2029;
+    padding: 4px;
+    border: 1px solid #303642;
+}
+
+.catalog-type-filter .ant-segmented-thumb {
+    background-color: #1677ff !important;
+    box-shadow: none !important;
+}
+
+.catalog-type-filter .ant-segmented-item {
+    color: #aab4c3 !important;
+    transition: color 0.2s ease;
+}
+
+.catalog-type-filter .ant-segmented-item-selected {
+    color: #ffffff !important;
+    background-color: transparent !important;
+    font-weight: 600;
+}
+
+.catalog-type-filter .ant-segmented-item:hover,
+.catalog-type-filter .ant-segmented-item-selected:hover {
+    color: #ffffff !important;
+    background-color: transparent !important;
+}
+
+.catalog-type-filter .ant-segmented-item-selected,
+.catalog-type-filter .ant-segmented-item-selected:hover,
+.catalog-type-filter .ant-segmented-item-selected:active {
+    color: #ffffff !important;
+}
+
+@media (max-width: 600px) {
+    .catalog-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .catalog-type-filter {
+        align-self: flex-start;
+    }
+}
+
+.catalog-genre-filter .ant-select-selector {
+    background-color: #1c2029 !important;
+    border-color: #303642 !important;
+    color: #e5e7eb !important;
+}
