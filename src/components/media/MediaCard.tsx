@@ -1,6 +1,7 @@
 import type {Media} from "../../types/media.ts";
 import {Card, Tag, Typography} from "antd";
 import "./MediaCard.css";
+import {useNavigate} from "@tanstack/react-router";
 
 const {Title, Text,} = Typography;
 
@@ -9,9 +10,18 @@ interface MediaCardProps {
 }
 
 export default function MediaCard({media}: MediaCardProps) {
+
+  const navigate = useNavigate();
+
   return (
     <Card
           className="media-card"
+          onClick={() =>
+            navigate({
+              to: "/title/$titleId",
+              params: { titleId: media.id },
+            })
+          }
           hoverable
           variant="borderless"
           cover={<img
@@ -28,7 +38,6 @@ export default function MediaCard({media}: MediaCardProps) {
       <div className="media-card-content">
         <div className="media-card-info">
           <Title level={4}>{media.title}</Title>
-          <Text>{media.description}</Text>
           <Text strong>{media.rating}/10</Text>
         </div>
 
