@@ -1,14 +1,22 @@
-import {mockMedia} from "../data/mockMedia.ts";
+import { mockMedia } from "../data/mockMedia.ts";
 import MediaCard from "../components/media/MediaCard.tsx";
 import "./CatalogPage.css";
-import {useState} from "react";
-import {Empty, Input, Segmented, Select, ConfigProvider} from "antd";
+import { useState } from "react";
+import {
+  Empty,
+  Input,
+  Segmented,
+  Select,
+  ConfigProvider
+} from "antd";
+import "../styles/media-grid.css";
 
 export function CatalogPage() {
 
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedType, setSelectedType] = useState("All");
   const [selectedGenre, setSelectedGenre] = useState("All genres");
+  const [sortOrder , setSortOrder] = useState("rating-desc");
 
   const filteredMedia = mockMedia.filter((media) =>
     media.title.toLowerCase().includes(searchQuery.toLowerCase())
@@ -16,9 +24,26 @@ export function CatalogPage() {
     && (selectedGenre === "All genres" || media.genres.includes(selectedGenre))
   );
 
+  const sortedMedia = [...filteredMedia].sort((a, b) => {
+     if (sortOrder === "rating-desc") {
+     return  b.rating - a.rating
+    } else if(sortOrder === "rating-asc") {
+       return  a.rating - b.rating
+     } else if(sortOrder === "year-desc") {
+       return b.year - a.year
+     } else if(sortOrder === "year-asc") {
+       return a.year - b.year
+     } else if(sortOrder === "title-asc") {
+       return a.title.localeCompare(b.title)
+     } else {
+       return 0
+     }
+  })
+
   const availableGenres = Array.from(
     new Set(mockMedia.flatMap((media) => media.genres))
   );
+
 
   const genreOptions = [
     { value: "All genres", label: "All genres" },
@@ -28,12 +53,25 @@ export function CatalogPage() {
     })),
   ];
 
+  const sortOptions = [
+    { value: "rating-desc", label: "Rating: highest first" },
+    { value: "rating-asc", label: "Rating: lowest first" },
+    { value: "year-desc", label: "Year: newest first" },
+    { value: "year-asc", label: "Year: oldest first" },
+    { value: "title-asc", label: "Title: A–Z" }
+  ]
+
   return (
     <div className="catalog-page">
       <h1>Catalog</h1>
       <p>Каталог фильмов и аниме</p>
 
       <div className="catalog-toolbar">
+        <Select
+          value={sortOrder}
+          options={sortOptions}
+          onChange={(value) => setSortOrder(value)}
+        />
         <Input
           className="catalog-search"
           placeholder="Поиск..."
@@ -80,8 +118,8 @@ export function CatalogPage() {
       </div>
 
       <div className="media-grid">
-        {filteredMedia.length > 0 ? (
-          filteredMedia.map((media) => (
+        {sortedMedia.length > 0 ? (
+          sortedMedia.map((media) => (
             <MediaCard
               key={media.id}
               media={media}

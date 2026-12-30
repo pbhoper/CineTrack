@@ -4,6 +4,7 @@ import { CatalogPage } from "../pages/CatalogPage.tsx";
 import { FavoritesPage } from "../pages/FavoritesPage.tsx";
 import { WatchedPage } from "../pages/WatchedPage.tsx";
 import { WatchlistPage } from "../pages/WatchlistPage.tsx";
+import {DetailsPage} from "../pages/DetailsPage.tsx";
 
 const rootRoute = createRootRoute({
   component: AppLayout,
@@ -33,7 +34,13 @@ const watchedRoute = createRoute({
   component: WatchedPage
 })
 
-const routeTree = rootRoute.addChildren([indexRoute, favoritesRoute, watchlistRoute, watchedRoute])
+const detailRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/title/$titleId',
+  component: DetailsPage
+})
+
+const routeTree = rootRoute.addChildren([indexRoute, favoritesRoute, watchlistRoute, watchedRoute, detailRoute])
 
 export const router = createRouter({
   routeTree,
