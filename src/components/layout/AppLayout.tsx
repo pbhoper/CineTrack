@@ -1,12 +1,19 @@
-import {Layout, Menu} from "antd";
+import {
+  Layout,
+  Menu
+} from "antd";
 import {
   AppstoreOutlined,
   BookOutlined,
   HeartFilled,
   MenuOutlined,
 } from "@ant-design/icons";
-import type {MenuProps} from "antd";
-import { Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
+import {
+  Outlet,
+  useNavigate,
+  useRouterState
+} from "@tanstack/react-router";
+import type { MenuProps } from "antd";
 
 const {Sider, Content} = Layout;
 
@@ -41,7 +48,7 @@ const pathname = useRouterState({
   select: (state) => state.location.pathname,
 });
 
-const selectedKey = pathname === "/" ? "catalog" : pathname.slice(1);
+const selectedKey = pathname === "/" || pathname.startsWith("/title/") ? "catalog" : pathname.slice(1);
 
   return (
     <Layout style={{minHeight: '100vh', background: "#0f1117",}}>

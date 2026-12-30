@@ -1,17 +1,22 @@
 import { useParams } from "@tanstack/react-router";
 import { mockMedia } from "../data/mockMedia.ts";
-import {Button, Col, Empty, Flex, Row, Tag, Typography} from "antd";
+import {
+  Button,
+  Col,
+  Empty,
+  Flex,
+  Row,
+  Tag,
+  Typography
+} from "antd";
 import "./DetailsPage.css";
-import {useMediaCollectionsContext} from "../context/MediaCollectionsContext.tsx";
+import { useMediaCollectionsContext } from "../context/MediaCollectionsContext.tsx";
 
 const { Title, Text } = Typography;
 
 export function DetailsPage() {
 
   const {
-    favorites,
-    watchlist,
-    watched,
     toggleFavorite,
     toggleWatchlist,
     toggleWatched,

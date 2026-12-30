@@ -1,9 +1,16 @@
-import type {Media} from "../../types/media.ts";
-import {Card, Tag, Typography} from "antd";
+import type { Media } from "../../types/media.ts";
+import {
+  Card,
+  Tag,
+  Typography
+} from "antd";
 import "./MediaCard.css";
-import {useNavigate} from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 
-const {Title, Text,} = Typography;
+const {
+  Title,
+  Text,
+} = Typography;
 
 interface MediaCardProps {
   media: Media
